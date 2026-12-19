@@ -2,5 +2,6 @@
   "name": "Lodha Inspiro Web",
   "version": "2.2.6",
   "source": "Lodha-Inspiro-Source-Code",
-  "sourceBranch": "main"
+  "sourceBranch": "main",
+  "githubBranch": "web/2.2.6-student-ui"
 }
