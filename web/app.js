@@ -292,11 +292,6 @@
     const value=v=>v===null?'—':String(v);
     const recent=[...(local.notebooks||[]).slice(0,2).map(n=>({title:`Notebook · ${n.title}`,date:n.created_at,what:'Study space'})),...(local.files||[]).slice(0,2).map(f=>({title:`File · ${f.name}`,date:f.created_at,what:'File Manager'})),...(local.announcements||[]).slice(0,2).map(a=>({title:`Announcement · ${a.title}`,date:a.created_at,what:'School updates'}))].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
     root.innerHTML=`<div class="page-wrap">
-      <section class="welcome-banner">
-        <div class="welcome-brand"><img src="assets/brand/supabase-logo.svg" alt="Supabase"><span class="welcome-kicker">LODHA INSPIRO · STUDENT SPACE</span></div>
-        <div class="welcome-copy"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome back, ${esc(userName())}</h1><p>Everything you need to learn, organise your work and keep creating.</p></div>
-        <div class="welcome-version">v2.2.6</div>
-      </section>
       <div class="grid grid-4 overview-metrics" style="margin-bottom:16px">
         <div class="panel metric-card"><div class="metric-top"><span>Notebooks</span><span class="metric-icon">${icon('book-open')}</span></div><div class="metric-value">${value(notebooks)}</div><div class="metric-foot">Your notes and study sources</div></div>
         <div class="panel metric-card"><div class="metric-top"><span>My files</span><span class="metric-icon">${icon('folder')}</span></div><div class="metric-value">${value(files)}</div><div class="metric-foot">Your saved documents</div></div>
