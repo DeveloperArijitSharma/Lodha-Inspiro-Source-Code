@@ -1,38 +1,124 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="hello_world">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>hello_world</title>
-  <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131413">
+  <meta name="description" content="Lodha Inspiro, a student workspace for learning, AI, notebooks, classwork and collaboration.">
+  <title>Lodha Inspiro · Student Workspace · v2.2.7</title>
+  <link rel="icon" href="assets/brand/supabase-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="liquid-cursor" class="liquid-cursor" aria-hidden="true"></div>
+
+  <section id="auth-screen" class="auth-screen" aria-label="Sign in to Lodha Inspiro">
+    <div class="auth-glow glow-a"></div><div class="auth-glow glow-b"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark"><img src="assets/brand/supabase-logo.svg" alt="Supabase"></div>
+        <div><div class="brand-name">Lodha <span>Inspiro</span></div><div class="brand-caption">STUDENT WORKSPACE</div></div>
+      </div>
+      <div class="auth-heading">
+        <div class="eyebrow">YOUR LEARNING SPACE</div>
+        <h1 id="auth-title">Welcome back, student</h1>
+        <p id="auth-subtitle">Sign in to continue to your workspace.</p>
+      </div>
+      <form id="auth-form" class="auth-form">
+        <label class="field-label" for="auth-email">Email address</label>
+        <input id="auth-email" class="field-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label class="field-label" for="auth-password">Password</label>
+        <input id="auth-password" class="field-input" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required>
+        <label id="auth-name-label" class="field-label hidden" for="auth-name">Display name</label>
+        <input id="auth-name" class="field-input hidden" type="text" autocomplete="name" placeholder="Your name">
+        <button id="auth-submit" class="button button-primary button-wide" type="submit">Sign in <span class="button-arrow">↗</span></button>
+      </form>
+      <div class="auth-switch"><span id="auth-switch-copy">New to Inspiro?</span> <button id="auth-switch" class="text-button" type="button">Create an account</button></div>
+      <div class="auth-divider"><span>OR</span></div>
+      <button id="demo-enter" class="button button-secondary button-wide" type="button"><span class="demo-dot"></span> Explore demo workspace</button>
+      <div class="auth-footnote"><span class="status-dot"></span><span id="auth-connection-note">Your learning space is protected with secure sign-in.</span></div>
+    </div>
+    <div class="auth-side-note"><span>DESIGNED FOR LEARNING</span><span>·</span><span>POWERED BY YOUR IDEAS</span></div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="app-brand">
+          <div class="app-brand-mark"><img src="assets/brand/supabase-logo.svg" alt="Supabase"></div>
+          <div class="app-brand-text"><strong>Lodha Inspiro</strong><span>STUDENT WORKSPACE</span></div>
+        </div>
+        <button id="sidebar-collapse" class="icon-button sidebar-collapse" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
+      </div>
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">LI</div>
+        <div class="workspace-meta"><strong>Inspiro Workspace</strong><span id="workspace-mode-label">Student space</span></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <div class="nav-section-label">WORKSPACE</div>
+        <button class="nav-item active" data-page="overview"><span class="nav-icon" data-icon="layout-dashboard"></span><span class="nav-label">Overview</span><kbd>G O</kbd></button>
+        <button class="nav-item" data-page="ai"><span class="nav-icon" data-icon="sparkles"></span><span class="nav-label">Inspiro AI</span><span class="nav-pill">AI</span></button>
+        <button class="nav-item" data-page="notebooks"><span class="nav-icon" data-icon="book-open"></span><span class="nav-label">Notebooks</span></button>
+        <button class="nav-item" data-page="classwork"><span class="nav-icon" data-icon="graduation-cap"></span><span class="nav-label">Classwork</span></button>
+        <button class="nav-item" data-page="files"><span class="nav-icon" data-icon="folder"></span><span class="nav-label">File Manager</span></button>
+        <button class="nav-item" data-page="messages"><span class="nav-icon" data-icon="messages-square"></span><span class="nav-label">Messages</span></button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon" data-icon="megaphone"></span><span class="nav-label">Announcements</span></button>
+        <div class="nav-section-label nav-section-lower">PREFERENCES</div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-card-head"><span class="status-dot" id="connection-dot"></span><strong id="connection-label">Workspace ready</strong><button id="connection-action" class="mini-link">Profile</button></div>
+          <div class="connection-detail" id="connection-detail">Your learning space is ready.</div>
+        </div>
+        <button id="profile-button" class="profile-button">
+          <div class="profile-avatar" id="profile-avatar">A</div>
+          <div class="profile-copy"><strong id="profile-name">Student</strong><span id="profile-email">Local demo account</span></div>
+          <span class="profile-more">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="mobile-scrim" class="mobile-scrim"></div>
+    <main id="main" class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu" class="icon-button mobile-menu" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span class="breadcrumb-dim">Inspiro</span><span class="breadcrumb-sep">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <span class="environment-tag" id="environment-tag">DEMO</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="global-search-open" class="search-trigger"><span data-icon="search"></span><span>Search workspace...</span><kbd>Ctrl K</kbd></button>
+          <button class="icon-button topbar-icon" id="help-button" title="Help"><span data-icon="circle-help"></span></button>
+          <button class="icon-button topbar-icon" id="theme-toggle" title="Toggle theme"><span data-icon="sun-moon"></span></button>
+          <div class="topbar-divider"></div>
+          <button class="topbar-user" id="topbar-user" title="Account"><span id="topbar-avatar">A</span></button>
+        </div>
+      </header>
+
+      <div id="page-content" class="page-content" tabindex="-1">
+        <section class="page-loading"><span class="supabase-loader" role="status" aria-label="Loading"><span class="supabase-loader-orbit"></span><img src="assets/brand/supabase-logo.svg" alt=""></span><span>Opening your workspace</span></section>
+      </div>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="search-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Search workspace">
+    <div class="search-dialog">
+      <div class="search-dialog-input"><span data-icon="search"></span><input id="global-search-input" placeholder="Search pages, notebooks, files..." autocomplete="off"><kbd>ESC</kbd></div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-footer"><span>Navigate with your mouse or keyboard</span><span><kbd>↵</kbd> Open <kbd>ESC</kbd> Close</span></div>
+    </div>
+  </div>
+
+  <template id="empty-state-template">
+    <div class="empty-state"><div class="empty-state-icon"></div><h3></h3><p></p><button class="button button-primary"></button></div>
+  </template>
 </body>
 </html>
